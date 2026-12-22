@@ -1,2 +1,4 @@
 -r requirements.txt
 gunicorn>=23,<27
+dj-database-url>=3,<4
+psycopg[binary]>=3.2,<4
