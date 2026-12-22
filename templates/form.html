@@ -1,2 +1,12 @@
 {% extends "base.html" %}
-{% block content %}<h1>{{ heading }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ action }}</button></form>{% endblock %}
+{% block title %}{{ heading }} · 随笔集{% endblock %}
+{% block content %}
+<section class="sheet">
+  <a class="back" href="{% url 'home' %}">← 返回首页</a>
+  <h1>{{ heading }}</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="button">{{ action }}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+:root { --ink: #27372e; --muted: #606b60; --rule: #d2d3c4; --paper: #f8f7ef; --accent: #b75932; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 system-ui, "Microsoft YaHei", sans-serif; }
+h1, h2, h3, .brand { font-family: Georgia, "Songti SC", SimSun, serif; }
+a { color: inherit; text-decoration: none; }
+a:hover, .quiet:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid #b76632; outline-offset: 4px; }
+.wrap { width: min(100% - 40px, 1000px); margin-inline: auto; }
+header { border-bottom: 1px solid var(--rule); }
+nav { display: flex; align-items: center; gap: 20px; min-height: 74px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-weight: bold; font-size: 24px; white-space: nowrap; }
+.mark { background: var(--accent); color: white; padding: 0 5px; border-radius: 4px; font-size: 20px; }
+.username { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button { cursor: pointer; font: inherit; }
+.button { display: inline-block; border: 0; border-radius: 6px; padding: 8px 20px; background: var(--ink); color: white; white-space: nowrap; }
+.button:hover { background: #415b48; color: white; }
+.quiet { border: 0; padding: 0; background: none; color: var(--muted); }
+main { padding-block: 32px 72px; }
+.cover { position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; height: clamp(165px, 22vw, 235px); padding: 6%; background: #e6e8d8; border-radius: 10px; }
+.cover h1 { margin: 0; font-size: clamp(46px, 7vw, 84px); letter-spacing: .04em; line-height: 1; }
+.dot { color: var(--accent); }
+.notebook { position: absolute; z-index: -1; right: 8%; top: 23%; width: 25%; height: 130%; transform: rotate(17deg); border-radius: 6px 13px 6px 6px; border-left: 12px solid #354b40; background: repeating-linear-gradient(90deg, transparent 0 3px, #ffffff08 3px 4px), #506655; box-shadow: 4px 3px #ded8bf, 7px 5px #faf5de, 10px 7px #b3b19a, 14px 14px 20px #263b292b; }
+.notebook i { position: absolute; inset: 0 12% 0 auto; width: 8px; background: #bf754b; }
+.notebook::before { content: ""; position: absolute; top: 15%; left: 14%; width: 45%; height: 14%; border: 4px double #d4cdb4; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-top: 34px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.section-head h2 { margin: 0; font-size: 23px; }
+.section-head span, .byline, .back, time { color: var(--muted); font-size: 14px; }
+article { display: grid; grid-template-columns: 90px minmax(0,1fr); padding: 26px 0; border-bottom: 1px solid var(--rule); }
+time { display: flex; flex-direction: column; font-family: Georgia, serif; font-variant-numeric: tabular-nums; }
+time b { color: var(--accent); font-size: 40px; line-height: 1.1; }
+.entry { border-left: 1px solid var(--rule); padding-left: 28px; overflow-wrap: anywhere; }
+.entry h3 { font-size: 26px; margin: 0 0 3px; line-height: 1.45; }
+.body-copy p { margin: 12px 0 0; line-height: 1.9; }
+.edit { display: inline-block; margin-top: 12px; text-decoration: underline; }
+.sheet { max-width: 640px; margin: 10px auto; padding: clamp(24px, 5vw, 52px); background: #fffef9; border: 1px solid var(--rule); border-top: 4px solid var(--ink); border-radius: 8px; }
+.sheet h1 { font-size: 36px; margin: 20px 0; }
+.sheet label { display: block; margin-bottom: 6px; font-weight: 600; }
+.sheet input, .sheet textarea { width: 100%; padding: 10px 12px; border: 1px solid #a9afa2; border-radius: 5px; font: inherit; background: white; color: var(--ink); }
+.sheet textarea { resize: vertical; }
+.helptext, .sheet ul { color: var(--muted); font-size: 14px; }
+.sheet .errorlist { color: #9d372a; }
+@media (max-width: 570px) {
+  .wrap { width: calc(100% - 28px); }
+  nav { gap: 12px; min-height: 60px; }
+  nav .button { padding: 6px 12px; }
+  main { padding-top: 18px; }
+  article { grid-template-columns: 64px minmax(0,1fr); }
+  .entry { padding-left: 16px; }
+  .entry h3 { font-size: 22px; }
+  .notebook { right: 4%; }
+}

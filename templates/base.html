@@ -1,4 +1,23 @@
+{% load static %}
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>随笔博客</title>
-<style>body{max-width:46rem;margin:2rem auto;padding:0 1rem;background:#faf8f2;color:#26332c;font:17px/1.7 system-ui,sans-serif}nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #bbc7bc;padding-bottom:1rem}nav a:first-child{margin-right:auto}a{color:#285d4a}article{padding:1rem 0;border-bottom:1px solid #ccd4cc}input,textarea{box-sizing:border-box;max-width:100%;font:inherit}button{font:inherit;cursor:pointer}small{color:#526457}.errorlist{color:#923d30}</style></head>
-<body><nav><a href="{% url 'home' %}">随笔博客</a>{% if user.is_authenticated %}<span>{{ user.username }}</span><a href="{% url 'new' %}">写文章</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>退出</button></form>{% else %}<a href="{% url 'login' %}">登录</a><a href="{% url 'signup' %}">注册</a>{% endif %}</nav><main>{% block content %}{% endblock %}</main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}随笔集{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'blogs/journal.css' %}">
+</head>
+<body>
+  <header><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="{% url 'home' %}"><span class="mark" aria-hidden="true">册</span>随笔集</a>
+    {% if user.is_authenticated %}
+      <span class="username">{{ user.username }}</span>
+      <a class="button" href="{% url 'new' %}">写文章</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">退出</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">登录</a><a class="button" href="{% url 'signup' %}">注册</a>
+    {% endif %}
+  </nav></header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

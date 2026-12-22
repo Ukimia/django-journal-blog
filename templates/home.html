@@ -1,5 +1,21 @@
 {% extends "base.html" %}
-{% block content %}<h1>全部文章</h1>
-{% for post in posts %}<article><h2>{{ post.title }}</h2><small>{{ post.owner.username }} · {{ post.date_added|date:"Y-m-d H:i" }}</small>{{ post.text|linebreaks }}
-{% if post.owner_id == user.id %}<a href="{% url 'edit' post.pk %}">编辑文章</a>{% endif %}</article>
-{% empty %}<p>还没有文章。</p>{% endfor %}{% endblock %}
+{% block content %}
+<section class="cover">
+  <h1>随笔集<span class="dot">。</span></h1>
+  <div class="notebook" aria-hidden="true"><i></i></div>
+</section>
+<section aria-labelledby="posts-title">
+  <div class="section-head"><h2 id="posts-title">全部文章</h2><span>共 {{ posts|length }} 篇</span></div>
+  {% for post in posts %}
+    <article>
+      <time datetime="{{ post.date_added|date:'c' }}"><b>{{ post.date_added|date:"d" }}</b>{{ post.date_added|date:"Y.m" }}</time>
+      <div class="entry">
+        <h3>{{ post.title }}</h3>
+        <div class="byline">{{ post.owner.username }} · {{ post.date_added|date:"H:i" }}</div>
+        <div class="body-copy">{{ post.text|linebreaks }}</div>
+        {% if post.owner_id == user.id %}<a class="edit" href="{% url 'edit' post.pk %}">编辑文章</a>{% endif %}
+      </div>
+    </article>
+  {% empty %}<p class="empty">还没有文章。</p>{% endfor %}
+</section>
+{% endblock %}
