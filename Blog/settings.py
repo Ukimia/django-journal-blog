@@ -28,9 +28,16 @@ if not key_path.exists():
 SECRET_KEY = key_path.read_text(encoding="utf-8")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+share_file = BASE_DIR / ".local-share-host"
+share_host = share_file.read_text(encoding="utf-8").strip() if share_file.exists() else ""
+DEBUG = not bool(share_host)
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+if share_host:
+    ALLOWED_HOSTS.append(share_host)
+    CSRF_TRUSTED_ORIGINS = [f"https://{share_host}"]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    WHITENOISE_USE_FINDERS = True
 
 
 # Application definition
@@ -54,6 +61,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+if share_host:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = 'Blog.urls'
 
