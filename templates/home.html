@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load journal %}
 {% block content %}
 <section class="cover">
   <h1>随笔集<span class="dot">。</span></h1>
@@ -12,7 +13,7 @@
       <div class="entry">
         <h3>{{ post.title }}</h3>
         <div class="byline">{{ post.owner.username }} · {{ post.date_added|date:"H:i" }}</div>
-        <div class="body-copy">{{ post.text|linebreaks }}</div>
+        <div class="body-copy">{% if post.formatted %}{{ post.text|rich_body }}{% else %}{{ post.text|linebreaks }}{% endif %}</div>
         {% if post.owner_id == user.id %}<a class="edit" href="{% url 'edit' post.pk %}">编辑文章</a>{% endif %}
       </div>
     </article>

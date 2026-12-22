@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static journal %}
+{% block title %}{{ heading }} · 随笔集{% endblock %}
+{% block content %}
+<section class="sheet studio">
+  <a class="back" href="{% url 'home' %}">← 返回首页</a>
+  <h1>{{ heading }}</h1>
+  <form method="post" id="composer">{% csrf_token %}
+    <label for="id_title">文章标题</label>{{ form.title.errors }}{{ form.title }}
+    <p id="body-label">正文</p>{{ form.text.errors }}
+    <div class="tools" role="group" aria-label="文字排版">
+      <select id="size" aria-label="字号"><option value="2">小字</option><option selected value="3">标准字号</option><option value="5">大字</option><option value="6">特大字</option></select>
+      <button type="button" id="bold" title="加粗 (Ctrl+B)" aria-label="加粗"><b>B</b></button>
+      <button type="button" id="picture">＋ 插入图片</button>
+      <input hidden id="file" type="file" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div id="canvas" role="textbox" aria-labelledby="body-label" aria-multiline="true" contenteditable="true">{% if form.formatted.value %}{{ form.text.value|rich_body }}{% else %}{{ form.text.value|default_if_none:""|linebreaksbr }}{% endif %}</div>
+    <input type="hidden" name="text" id="payload"><input type="hidden" name="formatted" value="on">
+    <p id="feedback" role="status"></p>
+    <button class="button" id="save">{{ action }}</button>
+    <noscript>请启用 JavaScript 以使用文章编辑器。</noscript>
+  </form>
+</section>
+<script defer src="{% static 'blogs/editor.js' %}"></script>
+{% endblock %}

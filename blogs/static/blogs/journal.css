@@ -49,3 +49,12 @@ time b { color: var(--accent); font-size: 40px; line-height: 1.1; }
   .entry h3 { font-size: 22px; }
   .notebook { right: 4%; }
 }
+.studio { max-width: 820px; }
+.studio #id_title { font: bold 24px/1.5 Georgia, SimSun, serif; }
+#body-label { margin: 24px 0 6px; font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border: 1px solid #abb4a5; border-radius: 7px 7px 0 0; background: #f0f2e7; }
+.tools select, .tools button { border: 0; border-radius: 4px; padding: 6px 12px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.tools button:hover, .tools select:hover { background: #dde4d7; }
+#canvas { min-height: 280px; padding: 20px; background: white; border: 1px solid #abb4a5; border-top: 0; border-radius: 0 0 7px 7px; overflow-wrap: anywhere; }
+#canvas img, .body-copy img { max-width: 100%; height: auto; vertical-align: middle; border-radius: 5px; }
+#feedback { color: #904327; }

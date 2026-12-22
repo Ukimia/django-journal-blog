@@ -32,4 +32,4 @@ def post_form(request, pk=None):
     if request.method == "POST" and form.is_valid():
         form.save()
         return redirect("home")
-    return render(request, "form.html", {"form": form, "heading": heading, "action": "保存"})
+    return render(request, "editor.html", {"form": form, "heading": heading, "action": "保存"})
