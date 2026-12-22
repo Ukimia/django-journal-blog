@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}<h1>全部文章</h1>
+{% for post in posts %}<article><h2>{{ post.title }}</h2><small>{{ post.owner.username }} · {{ post.date_added|date:"Y-m-d H:i" }}</small>{{ post.text|linebreaks }}
+{% if post.owner_id == user.id %}<a href="{% url 'edit' post.pk %}">编辑文章</a>{% endif %}</article>
+{% empty %}<p>还没有文章。</p>{% endfor %}{% endblock %}
