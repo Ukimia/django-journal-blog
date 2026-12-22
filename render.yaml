@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: django-journal-blog
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements-cloud.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn Blog.wsgi:application --bind 0.0.0.0:$PORT
+    disk:
+      name: blog-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: Blog.cloud_settings
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.13.6
